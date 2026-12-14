@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # Intentional: admin flows mix message and button states.
+    "ignore:.*per_message=False",
+    # Tests feed updates without starting the polling loop.
+    "ignore:Tasks created via `Application.create_task`",
+]
